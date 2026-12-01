@@ -1,47 +1,70 @@
 # Backend de AquaSantiago
 
-Este directorio prepara la futura API y la persistencia de AquaSantiago. Todavía no contiene un servidor desplegado ni una conexión activa a una base de datos.
+API REST inicial implementada con Node.js, Express y PostgreSQL. Está preparada para desarrollo local. No está desplegada ni conectada a una fuente operativa de Aguas Santiago.
 
-## Estado
+## Requisitos
+- Node.js 20 o superior.
+- PostgreSQL 14 o superior.
+- npm.
 
-- Esquema PostgreSQL inicial: `sql/001_initial_schema.sql`.
-- API REST: pendiente de implementación.
-- Autenticación y autorización: pendientes.
-- Datos reales: no disponibles; usar únicamente datos de prueba identificados como tales.
+## Preparación
+Desde esta carpeta:
 
-## Responsabilidades previstas
+```bash
+npm install
+```
 
-- Exponer información pública por zona.
-- Gestionar horarios, avisos e incidencias.
-- Recibir reportes ciudadanos para revisión.
-- Proteger operaciones administrativas.
-- Registrar quién modifica la información y cuándo.
-- No permitir que el frontend escriba directamente en tablas sensibles.
+Copia `.env.example` a `.env` y configura `DATABASE_URL`, `JWT_SECRET` (mínimo 32 caracteres), `CORS_ORIGIN` y, si el proveedor lo exige, `DB_SSL=true`. No subas el archivo `.env`.
 
-## Recursos REST previstos
+## Migraciones
+Ejecuta una sola vez y en orden sobre una base de datos de desarrollo:
 
+```bash
+psql "$DATABASE_URL" -f sql/001_initial_schema.sql
+psql "$DATABASE_URL" -f sql/002_admin_users.sql
+```
+
+## Crear el primer administrador
+```bash
+npm run admin:create
+```
+El script solicita correo, nombre y contraseña (mínimo 12 caracteres). La contraseña se almacena con bcrypt. No existe contraseña predeterminada.
+
+## Iniciar y comprobar
+```bash
+npm run dev
+curl http://localhost:3000/health
+curl http://localhost:3000/api/v1/zones
+```
+
+## Rutas públicas
 | Método | Ruta | Uso |
 |---|---|---|
-| GET | `/api/v1/zones` | Listar zonas activas |
-| GET | `/api/v1/zones/:id/summary` | Resumen público de una zona |
+| GET | `/api/v1/zones` | Zonas activas |
+| GET | `/api/v1/zones/:id/summary` | Resumen de zona |
 | GET | `/api/v1/zones/:id/schedules` | Horarios publicados |
-| GET | `/api/v1/incidents` | Incidencias públicas, filtrables por zona |
-| GET | `/api/v1/notices` | Avisos publicados |
-| POST | `/api/v1/reports` | Enviar reporte ciudadano para revisión |
-| POST | `/api/v1/admin/incidents` | Crear incidencia, solo personal autorizado |
-| PATCH | `/api/v1/admin/incidents/:id` | Actualizar incidencia, solo personal autorizado |
-| POST | `/api/v1/admin/notices` | Publicar aviso, solo personal autorizado |
+| GET | `/api/v1/incidents?zoneId=1` | Incidencias publicadas |
+| GET | `/api/v1/notices?zoneId=1` | Avisos publicados |
+| POST | `/api/v1/reports` | Reporte ciudadano |
 
-## Reglas de API
+## Rutas administrativas
+Requieren `Authorization: Bearer <token>`, excepto login.
+| Método | Ruta | Uso |
+|---|---|---|
+| POST | `/api/v1/admin/auth/login` | Iniciar sesión |
+| GET | `/api/v1/admin/reports?status=submitted` | Consultar reportes |
+| PATCH | `/api/v1/admin/reports/:id/review` | Revisar reporte |
+| POST | `/api/v1/admin/incidents` | Crear incidencia |
+| PATCH | `/api/v1/admin/incidents/:id` | Actualizar incidencia |
+| POST | `/api/v1/admin/notices` | Crear aviso |
 
-1. Los endpoints públicos solo devuelven registros publicados y no sensibles.
-2. Las operaciones administrativas requieren autenticación y autorización en el servidor.
-3. Cada horario o aviso publicado debe incluir fecha de actualización y estado de verificación.
-4. Las estimaciones deben estar identificadas como estimaciones y nunca mezclarse con datos confirmados.
-5. Los reportes ciudadanos empiezan en estado pendiente de revisión.
-6. Las respuestas de error deben ser consistentes y no revelar detalles internos ni secretos.
-7. No almacenar contraseñas en texto plano ni incluir claves en el repositorio.
+## Seguridad y confianza
+- Rutas públicas excluyen datos personales y registros no publicados.
+- Los reportes empiezan pendientes de revisión.
+- Las incidencias públicas requieren estado confirmado/en curso/resuelto y certeza verificada/provisional.
+- Las estimaciones no son promesas de restablecimiento.
+- Las operaciones administrativas generan auditoría.
+- No publicar datos reales sin fuente autorizada, fecha y proceso de verificación.
 
-## Configuración futura
-
-La API utilizará variables de entorno para la conexión a PostgreSQL y los secretos de autenticación. El archivo de entorno local deberá excluirse de Git mediante `.gitignore`. Nunca se deben introducir credenciales reales en commits.
+## Limitaciones
+No hay todavía panel administrativo visual, integración oficial, notificaciones, IA conectada ni datos precargados. Antes de producción se necesitan pruebas automatizadas, revisión de seguridad, política de retención, protección antiabuso adicional y despliegue HTTPS.
