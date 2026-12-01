@@ -22,7 +22,12 @@ Ejecuta una sola vez y en orden sobre una base de datos de desarrollo:
 ```bash
 psql "$DATABASE_URL" -f sql/001_initial_schema.sql
 psql "$DATABASE_URL" -f sql/002_admin_users.sql
+# Opcional: insertar zonas ficticias para probar la interfaz
+psql "$DATABASE_URL" -f sql/003_demo_zones.sql
 ```
+
+## Panel administrativo web
+Abre `admin.html` desde un servidor estático local (por ejemplo, Live Server) y configura la URL de la API. El panel permite revisar reportes y registrar incidencias, horarios y avisos. El navegador guarda el token solo en `sessionStorage`.
 
 ## Crear el primer administrador
 ```bash
