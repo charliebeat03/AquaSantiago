@@ -56,6 +56,9 @@ Requieren `Authorization: Bearer <token>`, excepto login.
 | PATCH | `/api/v1/admin/reports/:id/review` | Revisar reporte |
 | POST | `/api/v1/admin/incidents` | Crear incidencia |
 | PATCH | `/api/v1/admin/incidents/:id` | Actualizar incidencia |
+| POST | `/api/v1/admin/schedules` | Crear horario |
+| PATCH | `/api/v1/admin/schedules/:id` | Actualizar horario |
+| PATCH | `/api/v1/admin/incidents/:id` | Actualizar incidencia |
 | POST | `/api/v1/admin/notices` | Crear aviso |
 
 ## Seguridad y confianza
@@ -67,4 +70,4 @@ Requieren `Authorization: Bearer <token>`, excepto login.
 - No publicar datos reales sin fuente autorizada, fecha y proceso de verificación.
 
 ## Limitaciones
-No hay todavía panel administrativo visual, integración oficial, notificaciones, IA conectada ni datos precargados. Antes de producción se necesitan pruebas automatizadas, revisión de seguridad, política de retención, protección antiabuso adicional y despliegue HTTPS.
+No hay todavía panel administrativo visual, integración oficial, notificaciones, IA conectada ni datos precargados. Los endpoints de administración permiten gestionar horarios, avisos, incidencias y revisión de reportes desde un cliente autorizado. Antes de producción se necesitan pruebas automatizadas, revisión de seguridad, política de retención, protección antiabuso adicional y despliegue HTTPS.
