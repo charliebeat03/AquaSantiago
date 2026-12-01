@@ -25,7 +25,7 @@ router.get("/zones/:id/summary", async (req,res,next) => {
     const zrow = await db.query("SELECT id,name,zone_code,district,description FROM zones WHERE id=$1 AND is_active=TRUE",[id]);
     if (!zrow.rowCount) return res.status(404).json({error:"Zona no encontrada."});
     const [s,i,n] = await Promise.all([
-      db.query("SELECT id,planned_start,planned_end,status,source_name,verified_at,published_at,notes FROM schedules WHERE zone_id=$1 AND published_at IS NOT NULL AND status <> 'cancelled' ORDER BY published_at DESC LIMIT 1",[id]),
+      db.query("SELECT id,planned_start,planned_end,status,source_name,verified_at,published_at,notes FROM schedules WHERE zone_id=$1 AND published_at IS NOT NULL AND status IN ('confirmed','estimated') ORDER BY published_at DESC LIMIT 1",[id]),
       db.query("SELECT id,title,description,category,status,certainty,started_at,estimated_resolution_at,source_name,verified_at,published_at,updated_at FROM incidents WHERE zone_id=$1 AND published_at IS NOT NULL AND status IN ('confirmed','in_progress','resolved') AND certainty IN ('verified','provisional') ORDER BY updated_at DESC LIMIT 5",[id]),
       db.query("SELECT id,title,body,severity,certainty,source_name,verified_at,published_at,expires_at FROM notices WHERE (zone_id=$1 OR zone_id IS NULL) AND status='published' AND published_at IS NOT NULL AND (expires_at IS NULL OR expires_at>NOW()) ORDER BY published_at DESC LIMIT 5",[id])
     ]);
@@ -38,7 +38,7 @@ router.get("/zones/:id/schedules", async (req,res,next) => {
   const id = Number(req.params.id);
   if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({error:"Identificador de zona inválido."});
   try {
-    const r = await db.query("SELECT id,planned_start,planned_end,status,source_name,verified_at,published_at,notes FROM schedules WHERE zone_id=$1 AND published_at IS NOT NULL AND status <> 'cancelled' ORDER BY planned_start DESC NULLS LAST LIMIT 30",[id]);
+    const r = await db.query("SELECT id,planned_start,planned_end,status,source_name,verified_at,published_at,notes FROM schedules WHERE zone_id=$1 AND published_at IS NOT NULL AND status IN ('confirmed','estimated') ORDER BY planned_start DESC NULLS LAST LIMIT 30",[id]);
     res.json({data:r.rows});
   } catch(e) { next(e); }
 });
