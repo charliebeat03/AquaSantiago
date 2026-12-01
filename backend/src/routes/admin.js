@@ -133,4 +133,60 @@ router.post("/notices", async (req,res,next) => {
     res.status(201).json({data:r.rows[0]});
   } catch(e) { next(e); }
 });
+
+const scheduleSchema=z.object({
+  zoneId:z.number().int().positive(),
+  plannedStart:z.string().datetime().nullable().optional(),
+  plannedEnd:z.string().datetime().nullable().optional(),
+  status:z.enum(["confirmed","estimated","pending","cancelled"]).default("pending"),
+  sourceName:z.string().trim().max(200).optional().or(z.literal("")),
+  sourceReference:z.string().trim().max(1000).optional().or(z.literal("")),
+  notes:z.string().trim().max(2000).optional().or(z.literal("")),
+  publish:z.boolean().default(false)
+});
+
+router.post("/schedules", async (req,res,next) => {
+  const p=scheduleSchema.safeParse(req.body);
+  if(!p.success) return res.status(400).json({error:"Datos de horario inválidos.",details:p.error.flatten().fieldErrors});
+  try {
+    const d=p.data;
+    const zone=await db.query("SELECT id FROM zones WHERE id=$1 AND is_active=TRUE",[d.zoneId]);
+    if(!zone.rowCount) return res.status(400).json({error:"Zona no disponible."});
+    if(d.plannedStart&&d.plannedEnd&&new Date(d.plannedEnd)<=new Date(d.plannedStart)) return res.status(400).json({error:"La hora final debe ser posterior a la inicial."});
+    const r=await db.query(`INSERT INTO schedules(zone_id,planned_start,planned_end,status,source_name,source_reference,verified_at,published_at,notes)
+      VALUES($1,$2,$3,$4,NULLIF($5,''),NULLIF($6,''),CASE WHEN $4='confirmed' THEN NOW() ELSE NULL END,CASE WHEN $7 THEN NOW() ELSE NULL END,NULLIF($8,''))
+      RETURNING id,zone_id,planned_start,planned_end,status,source_name,verified_at,published_at,notes,created_at`,
+      [d.zoneId,d.plannedStart||null,d.plannedEnd||null,d.status,d.sourceName||"",d.sourceReference||"",d.publish,d.notes||""]);
+    await db.query("INSERT INTO audit_log(actor_id,action,entity_type,entity_id,change_summary) VALUES($1,$2,$3,$4,$5)",[req.user.sub,"create_schedule","schedule",r.rows[0].id,JSON.stringify({status:d.status,published:d.publish})]);
+    res.status(201).json({data:r.rows[0]});
+  } catch(e) { next(e); }
+});
+
+router.patch("/schedules/:id", async (req,res,next) => {
+  const id=Number(req.params.id);
+  const p=scheduleSchema.omit({zoneId:true}).partial().safeParse(req.body);
+  if(!Number.isSafeInteger(id)||id<1) return res.status(400).json({error:"Identificador inválido."});
+  if(!p.success||Object.keys(req.body).length===0) return res.status(400).json({error:"No hay cambios válidos."});
+  try {
+    const found=await db.query("SELECT * FROM schedules WHERE id=$1",[id]);
+    if(!found.rowCount) return res.status(404).json({error:"Horario no encontrado."});
+    const old=found.rows[0],d=p.data;
+    const v={
+      start:d.plannedStart===undefined?old.planned_start:d.plannedStart,
+      end:d.plannedEnd===undefined?old.planned_end:d.plannedEnd,
+      status:d.status??old.status,source:d.sourceName??old.source_name,
+      reference:d.sourceReference??old.source_reference,notes:d.notes??old.notes,
+      publish:d.publish??Boolean(old.published_at)
+    };
+    if(v.start&&v.end&&new Date(v.end)<=new Date(v.start)) return res.status(400).json({error:"La hora final debe ser posterior a la inicial."});
+    const r=await db.query(`UPDATE schedules SET planned_start=$1,planned_end=$2,status=$3,source_name=$4,source_reference=$5,
+      notes=$6,verified_at=CASE WHEN $3='confirmed' THEN COALESCE(verified_at,NOW()) ELSE NULL END,
+      published_at=CASE WHEN $7 THEN COALESCE(published_at,NOW()) ELSE NULL END
+      WHERE id=$8 RETURNING id,zone_id,planned_start,planned_end,status,source_name,verified_at,published_at,notes,updated_at`,
+      [v.start,v.end,v.status,v.source,v.reference,v.notes,v.publish,id]);
+    await db.query("INSERT INTO audit_log(actor_id,action,entity_type,entity_id,change_summary) VALUES($1,$2,$3,$4,$5)",[req.user.sub,"update_schedule","schedule",id,JSON.stringify({fields:Object.keys(d)})]);
+    res.json({data:r.rows[0]});
+  } catch(e) { next(e); }
+});
+
 module.exports=router;
