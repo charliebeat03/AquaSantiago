@@ -44,18 +44,10 @@ AquaSantiago/
 ├── index.html
 ├── admin.html
 ├── docs/
-│   ├── propuesta.md
-│   ├── arquitectura-y-datos.md
-│   ├── estrategia-ia.md
-│   ├── validacion.md
-│   ├── guion-exposicion.md
-│   └── plan-desarrollo.md
 └── backend/
     ├── src/
     ├── scripts/
     ├── sql/
-    ├── src/
-    └── scripts/
     └── README.md
 ```
 
