@@ -27,7 +27,7 @@ router.get("/zones/:id/summary", async (req,res,next) => {
     const [s,i,n] = await Promise.all([
       db.query("SELECT id,planned_start,planned_end,status,source_name,verified_at,published_at,notes FROM schedules WHERE zone_id=$1 AND published_at IS NOT NULL AND status IN ('confirmed','estimated') ORDER BY published_at DESC LIMIT 1",[id]),
       db.query("SELECT id,title,description,category,status,certainty,started_at,estimated_resolution_at,source_name,verified_at,published_at,updated_at FROM incidents WHERE zone_id=$1 AND published_at IS NOT NULL AND status IN ('confirmed','in_progress','resolved') AND certainty IN ('verified','provisional') ORDER BY updated_at DESC LIMIT 5",[id]),
-      db.query("SELECT id,title,body,severity,certainty,source_name,verified_at,published_at,expires_at FROM notices WHERE (zone_id=$1 OR zone_id IS NULL) AND status='published' AND published_at IS NOT NULL AND (expires_at IS NULL OR expires_at>NOW()) ORDER BY published_at DESC LIMIT 5",[id])
+      db.query("SELECT id,title,body,severity,certainty,source_name,verified_at,published_at,expires_at FROM notices WHERE (zone_id=$1 OR zone_id IS NULL) AND status='published' AND certainty IN ('verified','provisional') AND published_at IS NOT NULL AND (expires_at IS NULL OR expires_at>NOW()) ORDER BY published_at DESC LIMIT 5",[id])
     ]);
     res.json({data:{zone:zrow.rows[0],latestSchedule:s.rows[0]||null,incidents:i.rows,notices:n.rows,
       informationNote:"Solo se muestran registros publicados. Las fechas estimadas no garantizan el restablecimiento."}});
