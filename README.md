@@ -16,7 +16,7 @@ AquaSantiago es un proyecto académico desarrollado mediante Design Thinking. Bu
 - [x] Autenticación JWT, validación de entradas y auditoría básica.
 - [ ] Ejecutar y probar API contra PostgreSQL local.
 - [ ] Conectar el frontend con la API.
-- [ ] Panel administrativo visual.
+- [x] Panel administrativo web inicial (`admin.html`).
 - [ ] Despliegue de backend y base de datos.
 - [ ] Asistente RAG con fuentes autorizadas.
 - [ ] Evaluación de datos y modelo predictivo.
@@ -29,6 +29,10 @@ No requiere instalación:
 2. Abre `index.html` en un navegador moderno.
 3. Navega por Inicio, Mi zona, Incidencias, Asistente IA y Reportar.
 
+## Panel administrativo
+
+Abre `admin.html` desde un servidor estático local y configura la URL de la API. Permite iniciar sesión, revisar reportes y registrar horarios, incidencias y avisos. Requiere que el backend y PostgreSQL estén ejecutándose.
+
 ## Backend local
 
 Consulta [backend/README.md](backend/README.md). Requiere Node.js 20+ y PostgreSQL. No hay credenciales por defecto; crea tu propio archivo `.env` a partir de `.env.example`. Nunca subas secretos al repositorio.
@@ -38,6 +42,7 @@ Consulta [backend/README.md](backend/README.md). Requiere Node.js 20+ y PostgreS
 ```
 AquaSantiago/
 ├── index.html
+├── admin.html
 ├── docs/
 │   ├── propuesta.md
 │   ├── arquitectura-y-datos.md
@@ -49,6 +54,8 @@ AquaSantiago/
     ├── src/
     ├── scripts/
     ├── sql/
+    ├── src/
+    └── scripts/
     └── README.md
 ```
 
