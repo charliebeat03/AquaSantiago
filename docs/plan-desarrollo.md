@@ -79,4 +79,4 @@ AquaSantiago es un proyecto académico en desarrollo. No existe integración ofi
 - Reportes falsos o duplicados requieren moderación y revisión.
 
 ## 7. Próximo incremento
-Ejecutar y probar el backend en un entorno PostgreSQL local, añadir pruebas automatizadas y conectar la pantalla de consulta por zona con endpoints públicos usando exclusivamente datos de desarrollo claramente identificados.
+Ejecutar y probar el backend en un entorno PostgreSQL local, añadir pruebas automatizadas y validar la integración opcional del frontend con endpoints públicos usando exclusivamente datos de desarrollo claramente identificados.
