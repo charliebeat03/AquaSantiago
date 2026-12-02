@@ -46,6 +46,7 @@ Consulta [backend/README.md](backend/README.md). Requiere Node.js 20+ y PostgreS
 ```
 AquaSantiago/
 ├── index.html
+├── public-api.js
 ├── admin.html
 ├── docs/
 └── backend/
