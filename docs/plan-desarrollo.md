@@ -12,7 +12,7 @@ AquaSantiago es un proyecto académico en desarrollo. No existe integración ofi
 - API REST inicial en Node.js/Express con rutas públicas y administrativas protegidas.
 - Validación de entradas, autenticación JWT, contraseñas bcrypt, limitación básica de solicitudes y registro de auditoría.
 - No existe base de datos remota conectada ni despliegue del backend.
-- No existe panel administrativo visual.
+- Existe una primera versión del panel administrativo visual en `admin.html`.
 - No hay integración oficial, IA conectada ni predicciones.
 - No se han realizado pruebas formales con usuarios.
 
@@ -38,7 +38,7 @@ AquaSantiago es un proyecto académico en desarrollo. No existe integración ofi
 - Separar rutas públicas y administrativas.
 - Registrar autoría y cambios.
 
-**Avance:** primera versión de la API y migraciones publicadas. Pendiente: instalar dependencias, ejecutar migraciones en una base de datos local, probar endpoints y conectar el frontend.
+**Avance:** primera versión de la API y migraciones publicadas. La pantalla ciudadana cuenta con integración opcional preparada para consumir los endpoints públicos cuando se configure la URL de la API. Pendiente: instalar dependencias, ejecutar migraciones en una base de datos local y probar el flujo completo.
 
 ### Fase 3. Panel administrativo
 - Autenticación de personal autorizado.
