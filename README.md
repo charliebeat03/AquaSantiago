@@ -15,7 +15,7 @@ AquaSantiago es un proyecto académico desarrollado mediante Design Thinking. Bu
 - [x] API REST inicial con rutas públicas y administrativas.
 - [x] Autenticación JWT, validación de entradas y auditoría básica.
 - [ ] Ejecutar y probar API contra PostgreSQL local.
-- [ ] Conectar el frontend con la API.
+- [x] Preparar conexión opcional del frontend con la API (zonas, resumen y envío de reportes); pendiente de prueba integrada con PostgreSQL.
 - [x] Panel administrativo web inicial (`admin.html`).
 - [ ] Despliegue de backend y base de datos.
 - [ ] Asistente RAG con fuentes autorizadas.
@@ -28,6 +28,10 @@ No requiere instalación:
 1. Clona el repositorio.
 2. Abre `index.html` en un navegador moderno.
 3. Navega por Inicio, Mi zona, Incidencias, Asistente IA y Reportar.
+
+### Conexión opcional con la API
+
+En `index.html`, cambia `window.AQUA_API_BASE = ""` por la URL pública de tu backend (sin `/` al final). Si se deja vacío, el prototipo conserva el modo demostrativo local. Con la API configurada, carga las zonas desde el servidor, consulta el resumen de la zona seleccionada y envía reportes al endpoint público. El backend debe permitir el origen del sitio mediante `CORS_ORIGIN`. No configures aquí claves secretas.
 
 ## Panel administrativo
 
