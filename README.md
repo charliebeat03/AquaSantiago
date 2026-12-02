@@ -65,6 +65,8 @@ AquaSantiago/
 ## Equipo
 - Jorge Alejandro Mejías Martínez
 - Carlos Alejandro Arcia Miranda
+- Jorge Manuel Cutiño
+- Nelson Guillermo Fernández Roca
 
 Universidad de Oriente · Design Thinking
 
