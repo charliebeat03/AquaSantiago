@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - "backend/**"
+      - "demo.html"
+      - "demo.js"
+      - "public-api.js"
       - ".github/workflows/backend-checks.yml"
   pull_request:
     paths:
