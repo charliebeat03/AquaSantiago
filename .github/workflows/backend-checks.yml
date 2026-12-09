@@ -10,6 +10,9 @@ on:
   pull_request:
     paths:
       - "backend/**"
+      - "demo.html"
+      - "demo.js"
+      - "public-api.js"
       - ".github/workflows/backend-checks.yml"
 jobs:
   syntax:
@@ -22,5 +25,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check JavaScript embedded in standalone demo
+        run: |
+          python3 -c "import re,pathlib; s=pathlib.Path('../demo.html').read_text(); m=re.search(r'<script>([\\s\\S]*?)</script>',s); assert m, 'No inline script found'; pathlib.Path('/tmp/aquasantiago-demo.js').write_text(m.group(1))"
+          node --check /tmp/aquasantiago-demo.js
       - run: npm install
       - run: npm run check
