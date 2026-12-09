@@ -6,48 +6,42 @@ Proyecto académico desarrollado mediante Design Thinking. Su objetivo es reduci
 
 > **Importante:** los datos de demostración son ficticios. No existe integración oficial con Aguas Santiago ni datos operativos en tiempo real. La demo autónoma no equivale a un despliegue productivo.
 
-## Demo funcional para exposición
+## Demo interactiva, sin instalaciones
 
-Abre **[`demo.html`](demo.html)** en un navegador moderno. No necesita Supabase, PostgreSQL, Node.js ni conexión a una API.
+Abre **[`demo.html`](demo.html)** en Chrome, Edge o Firefox. **Ahora es un único archivo autónomo:** el JavaScript está integrado dentro del HTML. No necesitas descargar `demo.js`, instalar Node.js, Python, extensiones, paquetes ni iniciar un servidor.
+
+- [Descargar solo la demo HTML](https://raw.githubusercontent.com/charliebeat03/AquaSantiago/main/demo.html)
+- [Descargar el repositorio completo ZIP](https://github.com/charliebeat03/AquaSantiago/archive/refs/heads/main.zip)
 
 La demo permite:
 - Consultar información ficticia por zona.
-- Enviar un reporte ciudadano que queda pendiente.
-- Entrar al panel de demostración.
-- Revisar y cambiar el estado de reportes.
+- Enviar reportes ciudadanos que quedan pendientes.
+- Entrar al panel administrativo de demostración.
+- Revisar y cambiar el estado de los reportes.
 - Publicar avisos e incidencias y registrar horarios.
 - Ver las publicaciones en la vista ciudadana.
-- Conservar los cambios en el almacenamiento local del navegador.
+- Conservar cambios en el almacenamiento local del navegador cuando este lo permite.
 
 **Credenciales solo para demo:**
 - Usuario: `admin@aquasantiago.demo`
 - Contraseña: `AquaDemo2026!`
 
-El almacenamiento local no sincroniza dispositivos, no es una base de datos remota y no ofrece seguridad de producción. Consulta [la guía de demo y vídeo](docs/guia-demo-video.md).
+El almacenamiento local no sincroniza dispositivos, no es una base de datos remota y no ofrece seguridad de producción. Consulta [la guía de demo y vídeo](docs/guia-demo-video.md) y [las instrucciones rápidas de ejecución](docs/ejecutar-y-grabar-demo.md).
 
 ## Estado técnico
 
 - [x] Prototipo ciudadano responsive.
-- [x] Demo autónoma con persistencia local y recorrido ciudadano/administrativo.
+- [x] Demo autónoma de un solo archivo, con navegación y flujo ciudadano/administrativo.
+- [x] Persistencia local opcional y funcionamiento sin dependencias.
 - [x] Panel web inicial conectado a la API (pendiente de prueba integrada).
 - [x] API REST inicial Node.js/Express.
 - [x] Esquema relacional y migraciones PostgreSQL.
 - [x] Autenticación JWT, hash bcrypt, validación y auditoría en el código del backend.
-- [x] Adaptador opcional del frontend para consumir la API.
 - [ ] Ejecutar pruebas integradas contra PostgreSQL.
 - [ ] Desplegar API y base de datos.
 - [ ] Validar seguridad, carga y recuperación de respaldos.
 - [ ] Conectar un RAG real y evaluar modelos.
 - [ ] Validar formalmente con usuarios y fuentes institucionales.
-
-## Ejecutar la demo
-
-1. Descarga el repositorio o el archivo ZIP de GitHub.
-2. Abre `demo.html` en Chrome, Edge o Firefox.
-3. Entra en Administración con las credenciales de demo indicadas arriba.
-4. Los cambios se guardan en ese navegador mediante localStorage.
-
-Para grabar, sigue [docs/guia-demo-video.md](docs/guia-demo-video.md).
 
 ## Prototipo API
 
@@ -63,6 +57,7 @@ El panel `admin.html` consume la API real y requiere backend y PostgreSQL en eje
 - [Estrategia de IA y RAG](docs/estrategia-ia-rag.md)
 - [Sostenibilidad, adopción y escalabilidad](docs/sostenibilidad-escalabilidad.md)
 - [Guía de demostración y vídeo](docs/guia-demo-video.md)
+- [Instrucciones rápidas para ejecutar y grabar](docs/ejecutar-y-grabar-demo.md)
 - [Preguntas probables de defensa](docs/preguntas-defensa.md)
 - [Propuesta y alcance](docs/propuesta.md)
 - [Arquitectura y datos original](docs/arquitectura-y-datos.md)
